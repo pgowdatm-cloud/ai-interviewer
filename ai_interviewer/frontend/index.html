@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Interviewer</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-main">
+        <a class="brand-mark" href="/" aria-label="AI Interviewer home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10A3.5 3.5 0 0 1 20.5 7v7A3.5 3.5 0 0 1 17 17.5h-4l-4.8 3.1v-3.1H7A3.5 3.5 0 0 1 3.5 14V7A3.5 3.5 0 0 1 7 3.5Z"/><path d="M8 9h8M8 12.5h5"/></svg>
+        </a>
+        <div class="brand-copy"><h1>AI Interviewer</h1><p>Practice. Improve. Get Hired.</p></div>
+      </div>
+      <div class="account-actions">
+        <span class="account-user" id="account-name">Interview session</span>
+        <button id="account-logout" class="account-logout" type="button" aria-label="Log out">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H5v14h5M14 8l4 4-4 4M18 12H9"/></svg>
+          <span>Log out</span>
+        </button>
+      </div>
+    </header>
+
+    <section id="welcome" class="screen active">
+      <div class="hero-copy">
+        <p class="eyebrow">Practice with purpose</p>
+        <h2>Prepare for your next interview.</h2>
+        <p>Upload your resume and practice role-specific questions with evidence-based feedback.</p>
+      </div>
+      <form id="candidate-form" class="card form-card">
+        <label for="candidate-name">Candidate name</label>
+        <input id="candidate-name" name="candidate_name" maxlength="100" required placeholder="Asha">
+        <label for="target-role">Target role</label>
+        <input id="target-role" name="target_role" maxlength="150" required placeholder="Python Developer">
+        <button class="primary" type="submit">Continue</button>
+      </form>
+    </section>
+
+    <section id="resume" class="screen">
+      <div class="card step-card">
+        <p class="eyebrow">Step 2 of 4</p>
+        <h2>Upload your resume</h2>
+        <label class="upload-area" for="resume-file">
+          <span class="upload-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l4 4v16H6V2Zm9 0v5h5M9 11h6M9 15h6"/></svg>
+          </span>
+          <strong>Choose a text-based PDF</strong>
+          <span>Maximum 5 MB</span>
+        </label>
+        <input id="resume-file" type="file" accept=".pdf,application/pdf" hidden>
+        <p id="upload-status" class="status" aria-live="polite"></p>
+        <div id="resume-summary" class="summary hidden"></div>
+        <button id="resume-continue" class="primary" disabled>Continue</button>
+      </div>
+    </section>
+
+    <section id="mode" class="screen">
+      <p class="eyebrow">Step 3 of 4</p>
+      <h2>Choose an interview mode</h2>
+      <div class="mode-grid">
+        <button class="mode-card selected" data-mode="text" type="button">
+          <span class="mode-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></span>
+          <strong>Text Interview</strong>
+          <span>Type answers in a guided chat. No camera or microphone required.</span>
+        </button>
+        <button class="mode-card" data-mode="video" type="button">
+          <span class="mode-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h12v14H4zM16 9l4-2v10l-4-2z"/></svg></span>
+          <strong>Video Interview</strong>
+          <span>Try the avatar experience. Requires provider access and permissions.</span>
+        </button>
+      </div>
+      <button id="start-interview" class="primary">Start interview</button>
+    </section>
+
+    <section id="interview" class="screen interview-layout">
+      <div class="chat-panel">
+        <header class="chat-header">
+          <div class="interviewer-id">
+            <div class="avatar" id="avatar" role="img" aria-label="Priya, your AI interviewer">
+              <svg viewBox="0 0 96 96" aria-hidden="true">
+                <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dbeafe"/><stop offset="1" stop-color="#93c5fd"/></linearGradient></defs>
+                <circle cx="48" cy="48" r="48" fill="url(#bg)"/>
+                <circle cx="48" cy="39" r="19" fill="#d6a17a"/>
+                <path d="M29 38c1-18 9-27 20-27 14 0 22 10 21 28-7-8-14-13-22-13-7 0-13 4-19 12Z" fill="#1e293b"/>
+                <path d="M20 96c3-21 15-32 28-32s25 11 28 32Z" fill="#2563eb"/>
+                <path d="M39 45c2 2 5 3 9 3s7-1 9-3" fill="none" stroke="#a86f55" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="41" cy="38" r="1.5" fill="#334155"/><circle cx="56" cy="38" r="1.5" fill="#334155"/>
+              </svg>
+            </div>
+            <div><h3>Priya</h3><p><span class="online-dot"></span><span id="interview-mode-label">Text mode</span></p></div>
+          </div>
+          <div class="chat-header-actions">
+            <div id="progress" class="progress">Question 1 of 8</div>
+            <button id="end-interview" class="secondary" type="button">End interview</button>
+          </div>
+        </header>
+        <div id="chat-transcript" class="chat-transcript" aria-live="polite"></div>
+        <form id="answer-form" class="answer-form">
+          <label class="sr-only" for="answer-input">Your answer</label>
+          <textarea id="answer-input" maxlength="5000" required placeholder="Type your answer..."></textarea>
+          <button id="answer-submit" class="primary" type="submit">
+            <span>Submit</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 14-7-4 14-3-6-7-1Z"/><path d="m12 13 7-8"/></svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section id="results" class="screen">
+      <div class="results-header card">
+        <div>
+          <p class="eyebrow">Interview complete</p>
+          <h2 id="result-name">Your results</h2>
+          <p id="result-role"></p>
+        </div>
+        <div class="score-ring">
+          <strong id="overall-score">0</strong>
+          <span>/ 100</span>
+        </div>
+      </div>
+      <p class="disclaimer">AI-generated practice feedback; not a hiring decision.</p>
+      <div class="results-grid">
+        <div class="card">
+          <h3>Category scores</h3>
+          <div id="category-scores"></div>
+        </div>
+        <div class="card">
+          <h3>Strengths</h3>
+          <ul id="strengths"></ul>
+        </div>
+        <div class="card">
+          <h3>Areas to improve</h3>
+          <ul id="improvements"></ul>
+        </div>
+        <div class="card">
+          <h3>Recommended practice</h3>
+          <ul id="recommendations"></ul>
+        </div>
+      </div>
+      <button id="restart" class="primary">Start another interview</button>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="alert"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
