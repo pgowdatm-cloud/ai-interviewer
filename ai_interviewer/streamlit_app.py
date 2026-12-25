@@ -228,7 +228,7 @@ elif st.session_state.step == "interview":
         if message["speaker"] == "candidate":
             st.chat_message("user").write(message["text"])
         else:
-            st.chat_message("assistant", avatar="P").write(message["text"])
+            st.chat_message("assistant").write(message["text"])
 
     answer = st.chat_input("Type your answer...")
     if answer:
@@ -267,7 +267,7 @@ elif st.session_state.step == "interview":
         db.close()
         st.session_state.question_number = min(next_number, 8)
         typing_placeholder = st.empty()
-        typing_placeholder.chat_message("assistant", avatar="P").write("Priya is typing...")
+        typing_placeholder.chat_message("assistant").write("Priya is typing...")
         time.sleep(1.5)
         typing_placeholder.empty()
         st.session_state.transcript.append({"speaker": "interviewer", "text": next_question})
