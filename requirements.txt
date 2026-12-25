@@ -1,0 +1,9 @@
+streamlit>=1.39
+fastapi>=0.115
+python-multipart>=0.0.20
+groq>=0.20
+pymupdf>=1.25
+pydantic>=2.10
+pydantic-settings>=2.7
+python-dotenv>=1.0
+sqlalchemy>=2.0
