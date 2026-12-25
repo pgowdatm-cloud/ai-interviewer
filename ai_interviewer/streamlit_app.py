@@ -16,7 +16,6 @@ try:
         "GROQ_API_KEY",
         "GROQ_MODEL",
         "BEYOND_PRESENCE_API_KEY",
-        "DATABASE_URL",
         "MAX_RESUME_SIZE_MB",
         "INTERVIEW_QUESTION_LIMIT",
         "CORS_ORIGINS",
@@ -26,6 +25,8 @@ try:
                 os.environ[key] = str(st.secrets[key])
             except Exception:
                 pass
+
+            os.environ["DATABASE_URL"] = "sqlite:////tmp/ai_interviewer.db"
 except Exception:
     pass
 
